@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{-webkit-font-smoothing:antialiased;text-wrap:pretty}
+  a{color:#C1560B;text-decoration:none}
+  a:hover{color:#E8730F}
+  ::selection{background:#E8730F;color:#0B1B2E}
+  /* Hero: four photos crossfading with a slow drift. 32s cycle, 8s per photo. */
+  @keyframes heroCycle{
+    0%{opacity:0;transform:scale(1.04)}
+    3%{opacity:1}
+    22%{opacity:1}
+    28%{opacity:0}
+    99%{opacity:0;transform:scale(1.13)}
+    100%{opacity:0;transform:scale(1.04)}
+  }
+  .heroPhoto{animation:heroCycle 32s cubic-bezier(.33,0,.25,1) infinite}
+  /* Floating photo cluster */
+  @keyframes driftA{0%,100%{transform:translate3d(0,0,0) rotate(-1.6deg)}50%{transform:translate3d(0,-18px,0) rotate(-1.6deg)}}
+  @keyframes driftB{0%,100%{transform:translate3d(0,-10px,0) rotate(1.1deg)}50%{transform:translate3d(0,14px,0) rotate(1.1deg)}}
+  @keyframes driftC{0%,100%{transform:translate3d(0,6px,0) rotate(-.7deg)}50%{transform:translate3d(0,-16px,0) rotate(-.7deg)}}
+  .driftA{animation:driftA 13s ease-in-out infinite}
+  .driftB{animation:driftB 16s ease-in-out infinite}
+  .driftC{animation:driftC 11s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){
+    .heroPhoto{animation:none!important}
+    .heroPhoto{opacity:0!important}
+    .driftA,.driftB,.driftC{animation:none!important}
+  }
+</style>
+</helmet>
+<div style="background:#fff">
+  <dc-import name="SiteNav" current="Home" hint-size="100%,78px"></dc-import>
+
+  <section style="position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;background:#0B1B2E;overflow:hidden">
+    <img src="assets/hero-1.jpg" alt="NA RMC transit mixer charging under the batching plant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%">
+    <img src="assets/hero-1.jpg" alt="" aria-hidden="true" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;animation-delay:0s">
+    <img src="assets/hero-2.jpg" alt="The NA RMC batching plant and cement silos at Darakahara" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;animation-delay:8s">
+    <img src="assets/hero-3.jpg" alt="Loader moving crushed aggregate in the NA RMC stockyard" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;animation-delay:16s">
+    <img src="assets/hero-4.jpg" alt="Graded stone aggregate stockpiles under cover at the plant" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;animation-delay:24s">
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,27,46,.95) 0%,rgba(11,27,46,.86) 38%,rgba(11,27,46,.34) 78%,rgba(11,27,46,.55) 100%)"></div>
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:132px 32px 0;width:100%">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px">
+        <span style="width:34px;height:2px;background:#E8730F;display:block"></span>
+        <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#E8730F">NA Group · Guwahati, Assam</span>
+      </div>
+      <h1 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(46px,5.6vw,86px);line-height:.94;letter-spacing:-.035em;color:#fff;margin:0;max-width:900px">Concrete that<br>arrives on time,<br>every single pour.</h1>
+      <p style="font-family:'IBM Plex Sans',sans-serif;font-size:19px;line-height:1.62;color:rgba(255,255,255,.80);max-width:560px;margin:28px 0 0">High-quality ready mix concrete for residential, commercial and infrastructure projects across Guwahati and the surrounding districts of Assam — batched on a Schwing Stetter M1T plant from our own crushed aggregate.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:40px 0 64px">
+        <a href="Contact.dc.html#quote" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;background:#E8730F;padding:18px 30px;border-radius:2px" style-hover="background:#ff8b23">Request a Quote</a>
+        <a href="tel:+919864057933" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.4);padding:18px 30px;border-radius:2px" style-hover="background:rgba(255,255,255,.1);border-color:#fff">Call +91 98640 57933</a>
+        <a href="https://wa.me/917062262628" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.4);padding:18px 30px;border-radius:2px" style-hover="background:rgba(255,255,255,.1);border-color:#fff">WhatsApp</a>
+      </div>
+    </div>
+    <div style="position:relative;border-top:1px solid rgba(255,255,255,.15);background:rgba(6,17,30,.62);backdrop-filter:blur(6px)">
+      <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <div style="padding:30px 26px 30px 0">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#fff">7</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.60);margin-top:9px">Transit Mixers</div>
+        </div>
+        <div style="padding:30px 26px;border-left:1px solid rgba(255,255,255,.15)">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#fff">2</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.60);margin-top:9px">Concrete Pumps</div>
+        </div>
+        <div style="padding:30px 26px;border-left:1px solid rgba(255,255,255,.15)">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#fff">100 MT</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.60);margin-top:9px">Own Weighbridge</div>
+        </div>
+        <div style="padding:30px 0 30px 26px;border-left:1px solid rgba(255,255,255,.15)">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em;color:#fff">100+</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.60);margin-top:9px">Clients Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F1EEE9;border-bottom:1px solid #DCD6CE">
+    <div style="max-width:1280px;margin:0 auto;padding:26px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px">
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#8A8377">Materials &amp; equipment</span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:#0B1B2E">TOPCEM</span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:#0B1B2E">UltraTech</span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:#0B1B2E">Schwing Stetter</span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:#0B1B2E">Tata</span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:#0B1B2E">NA Stone Crusher</span>
+    </div>
+  </section>
+
+  <section style="background:#fff;padding:104px 32px">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:56px 80px;align-items:start">
+        <div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">About Us</div>
+          <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,50px);line-height:1.04;letter-spacing:-.03em;color:#0B1B2E;margin:0">Who we are, and what we stand for.</h2>
+          <div style="width:56px;height:3px;background:#E8730F;margin:30px 0 0"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:22px;font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.72;color:#3A4453">
+          <p style="margin:0">NA Ready Mix Concrete (NA RMC) is a trusted and rapidly growing supplier of high-quality ready mix concrete, proudly serving residential, commercial, and infrastructure projects across Guwahati and the surrounding districts of Assam. Operating under the NA Group, we are driven by an unwavering commitment to quality, precision, and on-time delivery.</p>
+          <p style="margin:0">Though a new entrant in the market, our team brings years of hands-on experience in construction and concrete solutions. We have rapidly earned the confidence of reputed contractors and builders by delivering consistent concrete quality, reliable logistics, and attentive customer service.</p>
+          <p style="margin:0">All our aggregates are sourced and processed through our own sister concern, NA Stone Crusher and Screening Plant, located at Nepali Gaon, Kachubil, Panerihat, Paneri, Udalguri, Assam – 784523 (GSTIN: 18AASFN8177D1ZO). This gives us complete end-to-end control over raw material quality, from extraction and crushing to the final concrete pour. We use only premium-grade cement from TOPCEM and UltraTech, ensuring every batch of concrete meets the highest strength and durability standards.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;margin-top:76px">
+        <div style="background:#0B1B2E;padding:46px 44px;border-radius:2px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#E8730F;margin-bottom:20px">Our Mission</div>
+          <p style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;line-height:1.44;letter-spacing:-.015em;color:#fff;margin:0">To deliver superior ready mix concrete with precision timing and uncompromising quality, enabling our clients to build confidently without interruption.</p>
+        </div>
+        <div style="background:#F1EEE9;padding:46px 44px;border-radius:2px;border:1px solid #DCD6CE">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">Our Vision</div>
+          <p style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;line-height:1.44;letter-spacing:-.015em;color:#0B1B2E;margin:0">To become the most reliable ready mix concrete partner in Northeast India — setting new benchmarks in quality, service, and sustainable construction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F1EEE9;padding:104px 0 0">
+    <div style="max-width:1280px;margin:0 auto;padding:0 32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:56px 80px;align-items:start">
+        <div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">Our Aggregate Source</div>
+          <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#0B1B2E;margin:0 0 26px">Quality control from the ground up.</h2>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.72;color:#3A4453;margin:0 0 20px">Unlike most ready mix concrete suppliers who depend on third-party vendors for aggregates, NA RMC sources 100% of its stone aggregate from our own sister concern — <strong style="color:#0B1B2E;font-weight:600">NA Stone Crusher and Screening Plant</strong>. This vertical integration allows us to control quality, gradation, and supply continuity at the very first step of the concrete production chain.</p>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.72;color:#3A4453;margin:0">By owning our aggregate source, we eliminate dependency on external suppliers, reduce material cost fluctuations, and guarantee a consistent, well-graded stone supply for every batch of concrete that leaves our plant.</p>
+        </div>
+        <div style="border-top:1px solid #C9C2B8">
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #C9C2B8">
+            <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#8A8377;padding-top:3px">Firm Name</div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.55;color:#0B1B2E;font-weight:500">NA Stone Crusher and Screening Plant</div>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #C9C2B8">
+            <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#8A8377;padding-top:3px">Location</div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.55;color:#3A4453">Nepali Gaon, Kachubil, Panerihat, Paneri, Udalguri, Assam – 784523</div>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #C9C2B8">
+            <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#8A8377;padding-top:3px">GSTIN</div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.55;color:#3A4453;font-variant-numeric:tabular-nums">18AASFN8177D1ZO</div>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #C9C2B8">
+            <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#8A8377;padding-top:3px">Function</div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.55;color:#3A4453">Crushing &amp; screening of stone aggregate for all RMC grades supplied by NA RMC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure style="margin:72px 0 0;position:relative">
+      <img src="assets/aggregate-yard.jpg" alt="Covered aggregate stockyard at the NA RMC plant" style="width:100%;height:clamp(280px,38vw,470px);object-fit:cover;object-position:50% 62%;display:block">
+      <figcaption style="position:absolute;left:0;bottom:0;background:rgba(11,27,46,.88);padding:16px 26px">
+        <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:#fff">Our covered aggregate stockyard</span>
+        <span style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:rgba(255,255,255,.62);margin-left:12px">Crushed stone aggregate — ready for batching</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section style="background:#0B1B2E;padding:96px 32px;overflow:hidden">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px 72px;align-items:center">
+      <div>
+        <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#E8730F;margin-bottom:20px">Inside the plant</div>
+        <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,44px);line-height:1.06;letter-spacing:-.03em;color:#fff;margin:0 0 22px">Owned, operated and maintained by us.</h2>
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.72;color:rgba(255,255,255,.74);margin:0 0 30px;max-width:460px">Silos, conveyor, mixing unit, weighbridge and curing vats all sit on one site at Darakahara. Nothing critical to your concrete is rented or subcontracted.</p>
+        <a href="Gallery.dc.html" style="font-family:Archivo,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;border-bottom:2px solid #E8730F;padding-bottom:5px" style-hover="color:#E8730F">See the full gallery →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;gap:20px;align-items:start;min-width:300px">
+        <figure class="driftA" style="margin:0;grid-row:span 2;align-self:center">
+          <img src="assets/float-silo.jpg" alt="NA RMC cement silos at the Darakahara plant" style="width:100%;height:clamp(300px,32vw,430px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.45)">
+        </figure>
+        <figure class="driftB" style="margin:0">
+          <img src="assets/float-conveyor.jpg" alt="Aggregate conveyor feeding the Stetter M1T mixing unit" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
+        </figure>
+        <figure class="driftC" style="margin:0">
+          <img src="assets/float-curing.jpg" alt="Cube curing vat in the NA RMC laboratory" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;padding:104px 32px">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px">
+        <div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">Our Capabilities</div>
+          <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#0B1B2E;margin:0">Fleet · Equipment · Infrastructure</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:26px"><a href="Plant.dc.html" style="font-family:Archivo,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;border-bottom:2px solid #E8730F;padding-bottom:5px" style-hover="color:#C1560B">Walk the plant →</a><a href="Capabilities.dc.html" style="font-family:Archivo,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;border-bottom:2px solid #E8730F;padding-bottom:5px" style-hover="color:#C1560B">See full capabilities →</a></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+        <div style="background:#fff;border:1px solid #DCD6CE;border-radius:2px;padding:36px 30px 40px">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;color:#E8730F;margin-bottom:26px">01</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;line-height:1.24;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Transit Mixer Fleet</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;margin-bottom:16px">7 Vehicles</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.65;color:#3A4453;margin:0">Seven transit mixers keep a steady flow of fresh concrete to your site, holding the mix in optimal condition through transit.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #DCD6CE;border-radius:2px;padding:36px 30px 40px">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;color:#E8730F;margin-bottom:26px">02</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;line-height:1.24;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Batching Plant</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;margin-bottom:16px">Schwing Stetter M1T</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.65;color:#3A4453;margin:0">One cubic metre per minute, with computerised precision-weighed batching for consistent mix proportions in every batch.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #DCD6CE;border-radius:2px;padding:36px 30px 40px">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;color:#E8730F;margin-bottom:26px">03</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;line-height:1.24;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Concrete Pumps</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;margin-bottom:16px">2 Units · 100 m PL each</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.65;color:#3A4453;margin:0">SP1420D and SP1807D pumps place concrete at height, in confined spaces, or across large floor areas — at two sites at once.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #DCD6CE;border-radius:2px;padding:36px 30px 40px">
+          <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;color:#E8730F;margin-bottom:26px">04</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;line-height:1.24;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Weighbridge &amp; Silo</div>
+          <div style="font-family:Archivo,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;margin-bottom:16px">100 MT each</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.65;color:#3A4453;margin:0">Our own 16m × 3m, 100 MT weighbridge and a 100 MT (72 m³) cement silo — no dependency on third-party weighing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#0B1B2E;padding:104px 32px">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#E8730F;margin-bottom:20px">Our Services</div>
+      <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#fff;margin:0 0 56px">What we deliver to every project.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px">
+        <div style="background:#0B1B2E;border:1px solid rgba(255,255,255,.17);border-radius:2px;padding:34px 32px 38px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;margin-bottom:14px">Ready Mix Concrete Supply</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.68;color:rgba(255,255,255,.68);margin:0">Precisely batched concrete in all structural grades — from M15 to M50 — supplied fresh to your site on schedule.</p>
+        </div>
+        <div style="background:#0B1B2E;border:1px solid rgba(255,255,255,.17);border-radius:2px;padding:34px 32px 38px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;margin-bottom:14px">On-Site Concrete Pumping</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.68;color:rgba(255,255,255,.68);margin:0">High-output Schwing Stetter pumps bring concrete exactly where it needs to go — eliminating manual handling delays.</p>
+        </div>
+        <div style="background:#0B1B2E;border:1px solid rgba(255,255,255,.17);border-radius:2px;padding:34px 32px 38px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;margin-bottom:14px">Design &amp; Build Support</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.68;color:rgba(255,255,255,.68);margin:0">We work with your engineers to recommend the right mix design for your specific structural and environmental requirements.</p>
+        </div>
+        <div style="background:#0B1B2E;border:1px solid rgba(255,255,255,.17);border-radius:2px;padding:34px 32px 38px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;margin-bottom:14px">Renovation &amp; Remodeling</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.68;color:rgba(255,255,255,.68);margin:0">Flexible supply schedules for retrofit and renovation projects with minimal disruption to existing structures.</p>
+        </div>
+        <div style="background:#0B1B2E;border:1px solid rgba(255,255,255,.17);border-radius:2px;padding:34px 32px 38px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;margin-bottom:14px">Infrastructure Development</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.68;color:rgba(255,255,255,.68);margin:0">Large-volume supply capability for roads, bridges, and public infrastructure with continuous pour support.</p>
+        </div>
+        <div style="background:rgba(232,115,15,.10);border:1px solid rgba(232,115,15,.36);border-radius:2px;padding:34px 32px 38px;display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+          <p style="font-family:Archivo,sans-serif;font-weight:500;font-size:17px;line-height:1.5;letter-spacing:-.01em;color:#fff;margin:0">Not sure which grade or pump your pour needs? Send us the drawing and we will advise.</p>
+          <a href="Contact.dc.html#quote" style="font-family:Archivo,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#E8730F;border-bottom:2px solid #E8730F;padding-bottom:5px;align-self:flex-start" style-hover="color:#fff;border-color:#fff">Talk to us →</a>
+        </div>
+      </div>
+      <blockquote style="margin:64px 0 0;padding:44px 0 0;border-top:1px solid rgba(255,255,255,.16);max-width:900px">
+        <p style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(22px,2.4vw,31px);line-height:1.42;letter-spacing:-.02em;color:#fff;margin:0">“We use top-class raw materials — our own crushed aggregate, premium TOPCEM and UltraTech cement, and Schwing Stetter equipment — so you can focus on building your dream project without a single worry.”</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section style="background:#fff;padding:104px 32px">
+    <div style="max-width:1280px;margin:0 auto">
+      <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">Why Choose NA RMC?</div>
+      <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#0B1B2E;margin:0 0 56px;max-width:640px">Our competitive advantage.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:44px 48px">
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">On-Time Delivery</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">7 transit mixers on the road means concrete arrives at your site exactly when scheduled — no costly delays, no workflow interruptions.</p>
+        </div>
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Uncompromising Quality</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">Our own crushed aggregate, premium TOPCEM &amp; UltraTech cement, and Schwing Stetter batching ensure every cubic metre meets or exceeds IS standards.</p>
+        </div>
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">In-House Testing Laboratory</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">A fully equipped lab with CTM, sieve sets, vibrating tables, and curing vats lets us verify material and concrete quality at every stage.</p>
+        </div>
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Local Expertise</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">Based in Guwahati with deep knowledge of Assam's construction landscape — we understand local logistics, site conditions, and project timelines.</p>
+        </div>
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Multi-Site Capability</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">Two high-output concrete pumps allow us to work at multiple project sites simultaneously — ideal for contractors managing parallel developments.</p>
+        </div>
+        <div>
+          <div style="width:40px;height:3px;background:#E8730F;margin-bottom:22px"></div>
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.015em;color:#0B1B2E;margin-bottom:12px">Own Raw Material Source</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#3A4453;margin:0">NA Stone Crusher and Screening Plant gives us end-to-end supply chain control for consistent product quality across every single order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#F1EEE9;border-top:1px solid #DCD6CE;padding:104px 32px">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:56px 80px;align-items:start">
+      <div>
+        <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C1560B;margin-bottom:20px">Where We Deliver</div>
+        <h2 style="font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(32px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#0B1B2E;margin:0 0 24px">Guwahati and the surrounding districts.</h2>
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.72;color:#3A4453;margin:0 0 34px">Our plant sits on N.H.31 near Madanpur Toll Plaza at Darakahara, Kamrup (R). We deliver within a 100 km radius of it — which puts the highway network and Guwahati's growing construction corridors within easy reach of a loaded mixer.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:9px">
+          <span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:#0B1B2E;background:#fff;border:1px solid #DCD6CE;padding:10px 16px;border-radius:2px">Guwahati</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:#0B1B2E;background:#fff;border:1px solid #DCD6CE;padding:10px 16px;border-radius:2px">Kamrup (Metro)</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:#0B1B2E;background:#fff;border:1px solid #DCD6CE;padding:10px 16px;border-radius:2px">Kamrup (Rural)</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:#0B1B2E;background:#fff;border:1px solid #DCD6CE;padding:10px 16px;border-radius:2px">Udalguri</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:600;font-size:13.5px;color:#5A6472;background:transparent;border:1px dashed #C9C2B8;padding:10px 16px;border-radius:2px">+ neighbouring districts on request</span>
+        </div>
+        <a href="Contact.dc.html#coverage" style="display:inline-block;margin-top:34px;font-family:Archivo,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;border-bottom:2px solid #E8730F;padding-bottom:5px" style-hover="color:#C1560B">View coverage map →</a>
+      </div>
+      <div style="background:#fff;border:1px solid #DCD6CE;padding:38px 36px 34px;border-radius:2px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px">
+          <div style="font-family:Archivo,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;color:#0B1B2E">Delivery &amp; lead time</div>
+          <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#C1560B;border:1px dashed #E8730F;padding:5px 9px;border-radius:2px;white-space:nowrap">To confirm</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-top:1px solid #E6E1DA;align-items:baseline">
+            <span style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;color:#3A4453">Standard delivery radius from plant</span>
+            <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;color:#0B1B2E">100 km</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-top:1px solid #E6E1DA;align-items:baseline">
+            <span style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;color:#3A4453">Notice needed for a confirmed pour</span>
+            <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;color:#0B1B2E">— hrs</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-top:1px solid #E6E1DA;align-items:baseline">
+            <span style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;color:#3A4453">Minimum order quantity</span>
+            <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;color:#0B1B2E">— m³</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-top:1px solid #E6E1DA;border-bottom:1px solid #E6E1DA;align-items:baseline">
+            <span style="font-family:'IBM Plex Sans',sans-serif;font-size:15.5px;color:#3A4453">Plant output</span>
+            <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:16px;color:#0B1B2E">1 m³ / min</span>
+          </div>
+        </div>
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;line-height:1.6;color:#8A8377;margin:20px 0 0">Radius, notice period and minimum order are placeholders — send us your figures and we will set them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;overflow:hidden;background:#0B1B2E">
+    <img src="assets/mixer-close.jpg" alt="Transit mixer charging at the NA RMC plant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34">
+    <div style="position:relative;max-width:1280px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
+      <div>
+        <h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#fff;margin:0 0 14px;max-width:640px">Tell us your grade, volume and pour date.</h2>
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;line-height:1.6;color:rgba(255,255,255,.76);margin:0;max-width:520px">We will confirm availability, mix design and scheduling — usually the same day.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="Contact.dc.html#quote" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;background:#E8730F;padding:18px 30px;border-radius:2px" style-hover="background:#ff8b23">Request a Quote</a>
+        <a href="Calculator.dc.html" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.45);padding:18px 30px;border-radius:2px" style-hover="background:rgba(255,255,255,.12);border-color:#fff">Concrete calculator</a>
+        <a href="https://wa.me/917062262628" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.45);padding:18px 30px;border-radius:2px" style-hover="background:rgba(255,255,255,.12);border-color:#fff">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="SiteFooter" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+</body>
+</html>
