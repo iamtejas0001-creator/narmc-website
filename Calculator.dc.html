@@ -1,8 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Volume Calculator | NA RMC</title>
+<meta name="description" content="Free concrete calculator — work out how many cubic metres of ready mix concrete your slab, beam, column or wall needs, add a wastage allowance, and send NA RMC a quote request.">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<meta name="theme-color" content="#0B1B2E">
+<link rel="canonical" href="https://narmc.in/Calculator.dc.html">
+<meta property="og:url" content="https://narmc.in/Calculator.dc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NA RMC — Ready Mix Concrete">
+<meta property="og:title" content="Concrete Volume Calculator | NA RMC">
+<meta property="og:description" content="Estimate the cubic metres of ready mix concrete your pour needs, then request a quote from NA RMC.">
+<meta property="og:image" content="https://narmc.in/assets/m1t-discharge.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -370,7 +382,7 @@ class Component extends DCLogic {
         const id = Number(e.currentTarget.getAttribute('data-remove'));
         this.setState(st => (st.rows.length <= 1 ? null : { rows: st.rows.filter(r => r.id !== id) }));
       },
-      onWhatsApp: () => window.open('https://wa.me/917062262628?text=' + encodeURIComponent(this.enquiryText()), '_blank', 'noopener'),
+      onWhatsApp: () => window.open('https://wa.me/919282290532?text=' + encodeURIComponent(this.enquiryText()), '_blank', 'noopener'),
       onEmail: () => {
         window.location.href = 'mailto:narmc759@gmail.com?subject=' +
           encodeURIComponent('Concrete requirement — ' + this.fmt(this.order()) + ' m3' + (this.state.grade ? ' ' + this.state.grade : '')) +
