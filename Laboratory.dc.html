@@ -16,6 +16,23 @@
 <meta property="og:image" content="https://narmc.in/assets/curing-vat.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9THLQZL46"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-X9THLQZL46');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (h.indexOf('tel:') === 0) gtag('event', 'call_click', { phone_number: h.slice(4), link_text: label, page_path: location.pathname });
+  else if (h.indexOf('wa.me') !== -1) gtag('event', 'whatsapp_click', { link_text: label, page_path: location.pathname });
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'email_click', { page_path: location.pathname });
+}, true);
+</script>
 </head>
 <body>
 <x-dc>

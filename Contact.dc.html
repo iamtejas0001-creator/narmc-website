@@ -16,6 +16,23 @@
 <meta property="og:image" content="https://narmc.in/assets/office-block.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X9THLQZL46"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-X9THLQZL46');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (h.indexOf('tel:') === 0) gtag('event', 'call_click', { phone_number: h.slice(4), link_text: label, page_path: location.pathname });
+  else if (h.indexOf('wa.me') !== -1) gtag('event', 'whatsapp_click', { link_text: label, page_path: location.pathname });
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'email_click', { page_path: location.pathname });
+}, true);
+</script>
 </head>
 <body>
 <x-dc>
@@ -293,6 +310,7 @@ class Component extends DCLogic {
         this.setState({ status: 'sending' });
         this.save('form').then(() => {
           this.setState({ status: 'sent' });
+          if (window.gtag) window.gtag('event', 'generate_lead', { method: 'quote_form' });
           const f = this.formRef.current;
           if (f) f.reset();
         }).catch(() => this.setState({ status: 'error' }));
@@ -301,6 +319,7 @@ class Component extends DCLogic {
         const d = this.collect();
         if (!d) return;
         this.save('whatsapp').catch(() => {});
+        if (window.gtag) window.gtag('event', 'whatsapp_click', { link_text: 'Quote form - Send on WhatsApp', page_path: location.pathname });
         window.open('https://wa.me/919282290532?text=' + encodeURIComponent(d.body), '_blank', 'noopener');
       },
     };
