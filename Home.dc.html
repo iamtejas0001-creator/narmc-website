@@ -55,6 +55,7 @@
 <body>
 <x-dc>
 <helmet>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -95,9 +96,9 @@
   <section style="position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;background:#0B1B2E;overflow:hidden">
     <img src="assets/hero-1.jpg" alt="NA RMC transit mixer charging under the batching plant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%">
     <img src="assets/hero-1.jpg" alt="" aria-hidden="true" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;animation-delay:0s">
-    <img src="assets/hero-2.jpg" alt="The NA RMC batching plant and cement silos at Darakahara" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;animation-delay:8s">
-    <img src="assets/hero-3.jpg" alt="Loader moving crushed aggregate in the NA RMC stockyard" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;animation-delay:16s">
-    <img src="assets/hero-4.jpg" alt="Graded stone aggregate stockpiles under cover at the plant" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;animation-delay:24s">
+    <img loading="lazy" decoding="async" src="assets/hero-2.jpg" alt="The NA RMC batching plant and cement silos at Darakahara" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;animation-delay:8s">
+    <img loading="lazy" decoding="async" src="assets/hero-3.jpg" alt="Loader moving crushed aggregate in the NA RMC stockyard" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;animation-delay:16s">
+    <img loading="lazy" decoding="async" src="assets/hero-4.jpg" alt="Graded stone aggregate stockpiles under cover at the plant" class="heroPhoto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;animation-delay:24s">
     <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,27,46,.95) 0%,rgba(11,27,46,.86) 38%,rgba(11,27,46,.34) 78%,rgba(11,27,46,.55) 100%)"></div>
     <div style="position:relative;max-width:1280px;margin:0 auto;padding:132px 32px 0;width:100%">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px">
@@ -202,7 +203,7 @@
       </div>
     </div>
     <figure style="margin:72px 0 0;position:relative">
-      <img src="assets/aggregate-yard.jpg" alt="Covered aggregate stockyard at the NA RMC plant" style="width:100%;height:clamp(280px,38vw,470px);object-fit:cover;object-position:50% 62%;display:block">
+      <img loading="lazy" decoding="async" src="assets/aggregate-yard.jpg" alt="Covered aggregate stockyard at the NA RMC plant" style="width:100%;height:clamp(280px,38vw,470px);object-fit:cover;object-position:50% 62%;display:block">
       <figcaption style="position:absolute;left:0;bottom:0;background:rgba(11,27,46,.88);padding:16px 26px">
         <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:#fff">Our covered aggregate stockyard</span>
         <span style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:rgba(255,255,255,.62);margin-left:12px">Crushed stone aggregate — ready for batching</span>
@@ -220,13 +221,13 @@
       </div>
       <div style="display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;gap:20px;align-items:start;min-width:300px">
         <figure class="driftA" style="margin:0;grid-row:span 2;align-self:center">
-          <img src="assets/float-silo.jpg" alt="NA RMC cement silos at the Darakahara plant" style="width:100%;height:clamp(300px,32vw,430px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.45)">
+          <img loading="lazy" decoding="async" src="assets/float-silo.jpg" alt="NA RMC cement silos at the Darakahara plant" style="width:100%;height:clamp(300px,32vw,430px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 24px 60px rgba(0,0,0,.45)">
         </figure>
         <figure class="driftB" style="margin:0">
-          <img src="assets/float-conveyor.jpg" alt="Aggregate conveyor feeding the Stetter M1T mixing unit" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
+          <img loading="lazy" decoding="async" src="assets/float-conveyor.jpg" alt="Aggregate conveyor feeding the Stetter M1T mixing unit" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
         </figure>
         <figure class="driftC" style="margin:0">
-          <img src="assets/float-curing.jpg" alt="Cube curing vat in the NA RMC laboratory" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
+          <img loading="lazy" decoding="async" src="assets/float-curing.jpg" alt="Cube curing vat in the NA RMC laboratory" style="width:100%;height:clamp(130px,14vw,190px);object-fit:cover;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.42)">
         </figure>
       </div>
     </div>
@@ -389,7 +390,7 @@
   </section>
 
   <section style="position:relative;overflow:hidden;background:#0B1B2E">
-    <img src="assets/mixer-close.jpg" alt="Transit mixer charging at the NA RMC plant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34">
+    <img loading="lazy" decoding="async" src="assets/mixer-close.jpg" alt="Transit mixer charging at the NA RMC plant" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34">
     <div style="position:relative;max-width:1280px;margin:0 auto;padding:96px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
       <div>
         <h2 style="font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1.06;letter-spacing:-.03em;color:#fff;margin:0 0 14px;max-width:640px">Tell us your grade, volume and pour date.</h2>

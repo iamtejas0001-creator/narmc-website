@@ -20,6 +20,7 @@
 <body>
 <x-dc>
 <helmet>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -157,10 +158,16 @@
           <textarea name="message" rows="4" placeholder="Structure type, access constraints, staged pours…" style="resize:vertical"></textarea>
         </label>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px">
-          <button type="submit" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;background:#E8730F;border:none;padding:18px 28px;border-radius:2px;cursor:pointer" style-hover="background:#ff8b23">Send by email</button>
+          <button type="submit" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;background:#E8730F;border:none;padding:18px 28px;border-radius:2px;cursor:pointer" style-hover="background:#ff8b23">{{ submitLabel }}</button>
           <button type="button" onClick="{{ onWhatsApp }}" style="font-family:Archivo,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#0B1B2E;background:transparent;border:1px solid #0B1B2E;padding:18px 28px;border-radius:2px;cursor:pointer" style-hover="background:#0B1B2E;color:#fff">Send on WhatsApp</button>
         </div>
-        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.6;color:#8A8377;margin:20px 0 0">Both buttons open your own email app or WhatsApp with the enquiry filled in — nothing is stored on this site.</p>
+        <sc-if value="{{ isSent }}">
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.6;color:#0B1B2E;background:#E3F1E6;border-left:3px solid #2E8B57;padding:14px 16px;margin:20px 0 0">Thank you — your enquiry has reached NA RMC. We will call you back shortly. For anything urgent, call +91 92822 90532.</p>
+        </sc-if>
+        <sc-if value="{{ isError }}">
+          <p style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.6;color:#0B1B2E;background:#FBE9E2;border-left:3px solid #C1560B;padding:14px 16px;margin:20px 0 0">Sorry, the enquiry could not be sent. Please use Send on WhatsApp, or call +91 92822 90532.</p>
+        </sc-if>
+        <p style="font-family:'IBM Plex Sans',sans-serif;font-size:13px;line-height:1.6;color:#8A8377;margin:20px 0 0">Your enquiry is sent straight to the NA RMC office and used only to reply to you. Send on WhatsApp also opens WhatsApp with the details filled in.</p>
       </form>
     </div>
   </section>
@@ -249,24 +256,62 @@ class Component extends DCLogic {
     return { body: body, subject: 'Concrete enquiry' + (g('grade') ? ' — ' + g('grade') : '') + (g('volume') ? ' · ' + g('volume') + ' m³' : '') };
   }
 
+  state = { status: '' };
+
+  fields() {
+    const f = this.formRef.current;
+    const out = {};
+    if (!f) return out;
+    ['name', 'firm', 'phone', 'email', 'grade', 'volume', 'date', 'pump', 'site', 'message'].forEach((n) => {
+      const el = f.elements[n];
+      out[n] = el && el.value ? String(el.value).trim() : '';
+    });
+    return out;
+  }
+
+  save(source) {
+    const data = Object.assign({ 'form-name': 'quote', 'bot-field': '', source: source }, this.fields());
+    return fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data).toString(),
+    }).then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+    });
+  }
+
   renderVals() {
+    const st = this.state.status;
     return {
       formRef: this.formRef,
+      isSent: st === 'sent',
+      isError: st === 'error',
+      submitLabel: st === 'sending' ? 'Sending…' : 'Send enquiry',
       onSubmit: (e) => {
         e.preventDefault();
-        const d = this.collect();
-        if (!d) return;
-        window.location.href =
-          'mailto:narmc759@gmail.com?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(d.body);
+        if (this.state.status === 'sending') return;
+        this.setState({ status: 'sending' });
+        this.save('form').then(() => {
+          this.setState({ status: 'sent' });
+          const f = this.formRef.current;
+          if (f) f.reset();
+        }).catch(() => this.setState({ status: 'error' }));
       },
       onWhatsApp: () => {
         const d = this.collect();
         if (!d) return;
+        this.save('whatsapp').catch(() => {});
         window.open('https://wa.me/919282290532?text=' + encodeURIComponent(d.body), '_blank', 'noopener');
       },
     };
   }
 }
 </script>
+<form name="quote" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="bot-field"><input type="text" name="source">
+  <input type="text" name="name"><input type="text" name="firm"><input type="tel" name="phone"><input type="email" name="email">
+  <input type="text" name="grade"><input type="text" name="volume"><input type="text" name="date"><input type="text" name="pump">
+  <input type="text" name="site"><textarea name="message"></textarea>
+</form>
 </body>
 </html>
