@@ -1,0 +1,16 @@
+# Old multi-page site → the single page
+/Home.dc.html          /  301
+/Capabilities.dc.html  /  301
+/Plant.dc.html         /  301
+/Laboratory.dc.html    /  301
+/Gallery.dc.html       /  301
+/Clients.dc.html       /  301
+/Calculator.dc.html    /  301
+/Contact.dc.html       /  301
+/SiteNav.dc.html       /  301
+/SiteFooter.dc.html    /  301
+# Repo-only folders: not part of the public site
+/docs/*    /404  404!
+/tools/*   /404  404!
+/tests/*   /404  404!
+/film/art/*  /404  404!
